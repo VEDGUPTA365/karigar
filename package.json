@@ -1,0 +1,29 @@
+{
+  "name": "karigar",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:journeys": "vitest run --config vitest.journeys.config.ts",
+    "e2e": "playwright test",
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "cli": "node --env-file-if-exists=.env --import tsx apps/api/src/cli.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.56.0",
+    "@swc/core": "^1.15.0",
+    "@types/node": "^24.0.0",
+    "@types/supertest": "^6.0.3",
+    "eslint": "^9.39.0",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.0"
+  }
+}

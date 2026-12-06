@@ -1,0 +1,72 @@
+@theme static {
+  --color-surface-cotton: #F9F7F2;
+  --color-surface-limestone: #EFECE4;
+  --color-surface-parchment: #E5E0D4;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-ink: #1A1A1A;
+  --color-surface-indigo: #232B38;
+  --color-surface-ochre-tint: #F4EBD9;
+  --color-ink-charcoal: #1A1A1A;
+  --color-ink-slate: #4A4843;
+  --color-ink-muted: #6E6A63;
+  --color-ink-inverse: #F9F7F2;
+  --color-ink-terracotta: #9E3E2D;
+  --color-accent-terracotta: #C25946;
+  --color-accent-terracotta-hover: #9E3E2D;
+  --color-accent-terracotta-active: #823122;
+  --color-accent-ochre: #D9B471;
+  --color-semantic-forest: #2D5A3C;
+  --color-semantic-forest-tint: #E6F0E9;
+  --color-semantic-amber: #8C5811;
+  --color-semantic-crimson: #9E2A2B;
+  --color-semantic-crimson-tint: #F7E8E8;
+  --radius-none: 0px;
+  --radius-global: 0px;
+  --border-hairline: 1px solid #D8D3C8;
+  --border-input: 1px solid #8E8980;
+  --border-strong: 1px solid #1A1A1A;
+  --border-focus: 2px solid #1A1A1A;
+  --border-immutable: 2px solid #1A1A1A;
+  --border-simulated: 2px dashed #8C5811;
+  --type-display-hero: 56px;
+  --type-display-h1: 42px;
+  --type-display-h2: 32px;
+  --type-heading-h3: 22px;
+  --type-heading-h4: 18px;
+  --type-body-editorial: 18px;
+  --type-body-default: 16px;
+  --type-body-compact: 14px;
+  --type-overline: 12px;
+  --type-mono-spec: 14px;
+  --type-simple-view-xl: 24px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+}
+:root {
+  --font-display: 'Newsreader', 'Roslindale Display', 'Noto Serif Devanagari', 'Noto Serif Bengali', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Kannada', 'Noto Serif Malayalam', 'Noto Serif Gujarati', Georgia, serif;
+  --font-sans: 'Inter', 'Neue Montreal', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+}
+@media (width < 768px) {
+ :root {
+  --type-display-hero: 36px;
+  --type-display-h1: 30px;
+  --type-display-h2: 24px;
+  --type-heading-h3: 20px;
+  --type-heading-h4: 17px;
+  --type-body-editorial: 17px;
+  --type-body-default: 16px;
+  --type-body-compact: 14px;
+  --type-overline: 12px;
+  --type-mono-spec: 14px;
+  --type-simple-view-xl: 22px;
+ }
+}

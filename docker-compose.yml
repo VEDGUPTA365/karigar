@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: karigar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-karigar-local}
+      POSTGRES_DB: karigar
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U karigar -d karigar]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  api:
+    build: .
+    command: [sh, -c, "pnpm cli migrate && pnpm cli seed && pnpm --filter @karigar/api start"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://karigar:${POSTGRES_PASSWORD:-karigar-local}@postgres:5432/karigar
+      MEDIA_DIRECTORY: /app-media
+    volumes:
+      - private-media:/app-media
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: ["4000:4000"]
+  web:
+    build: .
+    command: [pnpm, --filter, "@karigar/web", dev]
+    environment:
+      API_ORIGIN: http://api:4000
+      DEMO_OVERRIDE: ${DEMO_OVERRIDE:-false}
+    depends_on: [api]
+    ports: ["3000:3000"]
+volumes:
+  database:
+  private-media:

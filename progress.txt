@@ -1,0 +1,114 @@
+KARIGAR IMPLEMENTATION HANDOFF
+Local workflow update (2026-12-06): Email verification removed as requested. Added
+database migration 0015, maker/coordinator management screens, Studio catalogue and
+photo upload, maker profile/consent, order responses and two-way commission text,
+explicit Studio proposal readback/approval, production updates, balance payments,
+staff case/task/custody controls, payment ledger and audit views, account profile,
+notifications, saved stories and moderated story photos. Existing public design,
+six stories, delivery coverage and simulation controls retained. See README for
+current working routes. The historical phase notes below describe the baseline;
+advanced features not covered by the current routes remain future work.
+
+Built from the supplied KARIGAR_CHATGPT_PROMPT_PACK.zip.
+The build phases are in 08_BUILD_PHASES_AND_PROMPTS.md and the acceptance criteria are in 09_TESTING_AND_ACCEPTANCE.md.
+The runnable prototype covers the core buyer and maker journeys. The full screen, route,
+workflow and acceptance matrix in the pack is unfinished.
+
+P0 — Workspace and shared contracts
+strict TypeScript pnpm workspace, Nest modules, Next App Router, Tailwind design
+tokens, initial shared Zod DTOs and order/call state tables, configuration registry, basic
+English and Hindi catalogues, import-boundary lint and Docker Compose.
+Still to implement: complete all shared state tables, permission-code alignment, OpenAPI generation
+and expand shared Zod schemas to every endpoint. Move remaining operational labels into
+the translation catalogues.
+
+P1 — Database
+14 forward SQL migrations. 0001–0011 follow the pack phase order. Later migrations
+add Studio invites and sessions, private brief reference guarding and a payment-trigger fix.
+Includes partial unique indexes, immutable records, consent, custody and ledger guards,
+public and real-ledger views, Drizzle types/relations and demo/admin seed commands.
+Verified fresh PostgreSQL 16.16 migration; test coverage for each constraint C-01..C-34.
+Still to implement: compare full field-by-field schema against the pack, granular database-role grants,
+and negative tests for all subconditions under each constraint ID.
+
+P2 — Identity and common services
+Argon2id buyer login, email verification, reset and simulated email outbox;
+opaque hashed sessions, CSRF, throttling, staff creation/deactivation and area checks;
+Tier 1 request and image scopes, Tier 2 Simple View, Tier 3 commission lock via simulated OTP
+and explicit call challenge; Studio invite and credentials; configuration, audit and idempotency.
+Still to implement: complete trusted-contact granting/activation and use of all delegation scopes,
+staff first-login password change, profile/address book screens and binding token purposes
+beyond commission approval. Audit denied and expired token redemptions consistently.
+
+P3 — Communications
+ports with simulated call/message/payment and voice/translation fixtures, database
+outbox → pg-boss → adapter → signed webhook → consumer, audit, deduplication, quiet hours,
+call windows, opt-out, retry/cap, callback tasks, accepted/declined availability and
+made-for-you outcomes, commission readback, low-confidence quarantine and simulation UI.
+Still to implement: true browser audio capture with STT upload, full call-result test matrix including
+stale/challenge-policy cases, simulator auto mode, language quality workflow and consent-based
+recording capture/retention. Call messages and audio remain simulated by design.
+
+P4/P5 — Web foundation, public pages and community
+responsive editorial gallery with four supplied documentary photographs, craft atlas,
+stories, makers, listing detail, collection filters, federated search, language toggle, selected
+status and role view components, claims with anonymous callback, report, comments, reactions,
+interest and story submissions, moderation API/UI, outreach candidate API with explainable
+config-weighted scores and human merge.
+Still to implement: all 22 component variants, ten complete layout shells and all system-state screens;
+encrypted IndexedDB drafts; full atlas/taxonomy filters, community media upload, evidence-led
+claim adjudication, outreach ranking occupancy, and the complete contributor/authoring experience.
+
+P6 — Maker onboarding, Studio and catalogue
+area-scoped maker worklists, Simple View and Studio invitations, independent story
+and selling state gates, encrypted payout-account details, listing terms/version authoring API,
+option groups/rules, collection projections and publication gate for approved live terms and
+physical receipt evidence. Studio lists the same Orders/Commissions records as Simple View.
+Still to implement: end-to-end onboarding screens, recording uploader for staff-assisted approvals,
+full catalogue drafting/review UI, option-set/slot management, profiles/media, approval methods
+for non-commission terms and all operations acceptance tests.
+
+P7 — Orders and payments
+store-held reserve, maker-held request, made-for-you configured order, snapshots,
+server recomputation, concurrent exact-piece locking and lazy expiry, role-scoped request
+handling, simulator checkout and balanced ledger, late payment case, cancellations and
+support case creation, and buyer order/checkout and maker Simple View screens.
+Still to implement: committed capacity-slot checkout; full payment/revision/cancellation screens;
+all shipment, delivery exception, and payout workflows and evidence requirements.
+
+P8 — Commissions and visual briefs
+draft/confirm, private JPEG-normalized references and maker review link, buyer
+text and simulated maker voice thread, staff translation review, versioned Studio proposals
+with call readback, buyer/OTP maker dual-lock, call-bound approval service, advance payment,
+config-gated printed briefs, production tasks, evidence-based delivery, and pre-delivery refund.
+Still to implement: all commission tab/step screens, role-specific audio flows, commission lifecycle
+after advance and balance payments; proof-driven coordinator print workflow screens;
+exhaustive race and visual-reference transition coverage.
+
+P9 — Operations
+case and task queues, accountable owner changes and case resolution API,
+staff custody evidence API, launch-gate and policy editor UI, moderation and quarantine
+review UI, audit API, simulated payments/calls/messages UI.
+Still to implement: full admin and coordinator screen inventory, custody/damage evidence bundle,
+SLA escalation, notifications preferences, metrics and flow-specific operations controls.
+
+P10 — Verification
+Verified pnpm build, typecheck and lint; 97 Vitest/Supertest tests on PostgreSQL 16.16
+including one test per database constraint ID. Browser suite covers three journeys
+(public discovery and axe scan, Hindi language and layout, MFY acceptance and payment)
+at 1440x900, 820x1180, and 360x800. All 9 browser tests passed.
+Docker was unavailable in the execution workspace, so Compose startup remains unverified.
+Still to implement: all routes × roles, all state/event combinations, all 11 Playwright journeys,
+and accessibility checks on every specified screen state.
+
+Resume
+1. Open README.md and run a disposable PostgreSQL 16 database with pnpm cli migrate and
+   pnpm cli seed-demo. Set KARIGAR_TEST_DATABASE_URL for integration tests.
+2. Read the original pack sections 08 and 09. For the core call flow, start with
+   apps/api/src/comms/{worker,enqueue,webhooks}.ts, apps/api/src/admin/simulation.ts,
+   and apps/api/test/integration.spec.ts.
+3. For missing UI, match each canonical route in reference/NAVIGATION.md to the supported
+   routes in apps/web/src/app/[...route]/page.tsx and the components in
+   apps/web/src/components/workflows/. Keep policy decisions runtime-gated.
+4. Demo fixtures use fictional parties and visibly marked test settings. No operational
+   decision was approved. Use a fresh database for repeated destructive integration runs.
